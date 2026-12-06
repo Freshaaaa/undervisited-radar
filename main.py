@@ -3,7 +3,8 @@
 
 Reads one snapshot (JSON: snapshot_date + games, each with id, name, creator,
 visits, favorites, avg_session_min, days_since_release, daily_visits[14])
-from /input/<id>.in and writes {"ranked": [ids]} to /output/<id>.out.
+from $MAKEFUN_INPUT_DIR/<id>.in (/input/<id>.in in the grader's container)
+and writes {"ranked": [ids]} to $MAKEFUN_OUTPUT_DIR/<id>.out.
 
 Method (fitted on the 12 public practice snapshots, 2325 eligible games,
 68 breakouts): a logistic regression scores each eligible game (<25k visits)
@@ -142,11 +143,12 @@ def rank(snapshot):
 
 
 def find_input():
-    """The grader mounts one case at /input/<id>.in. For local runs,
-    accept a path argument or stdin."""
+    """The grader mounts one case at $MAKEFUN_INPUT_DIR/<id>.in (which is
+    /input/<id>.in in its container). For local runs, accept a path
+    argument or stdin."""
     if len(sys.argv) > 1:
         return sys.argv[1], None
-    inp = "/input"
+    inp = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
     if os.path.isdir(inp):
         names = sorted(f for f in os.listdir(inp) if f.endswith(".in"))
         if names:
@@ -165,8 +167,9 @@ def main():
     picks = rank(snapshot)
     out = json.dumps({"ranked": picks})
     if case_id is not None:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/%s.out" % case_id, "w", encoding="utf-8") as f:
+        outdir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+        os.makedirs(outdir, exist_ok=True)
+        with open(os.path.join(outdir, "%s.out" % case_id), "w", encoding="utf-8") as f:
             f.write(out)
     else:
         sys.stdout.write(out + "\n")
