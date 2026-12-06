@@ -2,7 +2,7 @@
 """Undervisited Radar: rank the Roblox games most likely to pass 100k visits.
 
 Reads one snapshot (JSON: snapshot_date + games, each with id, name, creator,
-visits, favorites, avg_session_min, days_since_release, daily_visits[14])
+visits, favorites, avg_session_min, days_since_release, daily_visits)
 from $MAKEFUN_INPUT_DIR/<id>.in (/input/<id>.in in the grader's container)
 and writes {"ranked": [ids]} to $MAKEFUN_OUTPUT_DIR/<id>.out.
 
