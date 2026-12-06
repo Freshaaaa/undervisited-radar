@@ -40,11 +40,15 @@ there). Otherwise pick top 10 with P >= 0.20, at least 4 picks.
   top probabilities are high even there (one NONE week had top P 0.896),
   so the drift gate is essential.
 
-## Practice results (official checker, final model trained on all 12)
+## Practice results (official checker + grade-local, final model)
 - ex1: 1.0000 pass (bar 1). p01: 0.1952 fail. p02: 0.2463 fail.
   p03: 0.6367 pass. p04: 0.6844 pass. p05: 0.5856 pass. p06: 0.5987 pass.
   p07: 0.6364 pass. p08: 0.7059 pass. p09: 0.6898 pass.
   p10/p11/p12 (none): 1.0000 pass each.
+- grade-local --driver process: 84/100, 11/13 tests passed (ex1 + p03-p12).
+  (The first grade-local run scored 0/100 because main.py hardcoded
+  /input and /output; the grader passes them via MAKEFUN_INPUT_DIR and
+  MAKEFUN_OUTPUT_DIR env vars. Fixed in commit 613920e.)
 - 11/13 pass. Dev score 4 + 10*8 = 84/100 (in-sample; leave-one-week-out
   CV was 9/12 pass, total DCG 7.47/12, so hidden performance will be a
   bit lower). p01/p02 are quiet weeks with only 2 breakouts each — the
