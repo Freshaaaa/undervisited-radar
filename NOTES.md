@@ -48,7 +48,7 @@ there). Otherwise pick top 10 with P >= 0.20, at least 4 picks.
 - grade-local --driver process: 84/100, 11/13 tests passed (ex1 + p03-p12).
   (The first grade-local run scored 0/100 because main.py hardcoded
   /input and /output; the grader passes them via MAKEFUN_INPUT_DIR and
-  MAKEFUN_OUTPUT_DIR env vars.)
+  MAKEFUN_OUTPUT_DIR env vars. Fixed before the final commit.)
 - 11/13 pass. Dev score 4 + 10*8 = 84/100 (in-sample; leave-one-week-out
   CV was 9/12 pass, total DCG 7.47/12, so hidden performance will be a
   bit lower). p01/p02 are quiet weeks with only 2 breakouts each — the
@@ -61,4 +61,4 @@ there). Otherwise pick top 10 with P >= 0.20, at least 4 picks.
   /output/<id>.out; falls back to a path argument or stdin for local runs.
 - Strict-transcripts competition: entry must be submitted with a sealed
   live recording (makefun record), not a bundle upload. This build was
-  rewritten under recording 01a24a1a-faf9-7708-b8a3-e2c0977c7f99.
+  rewritten under a live recording so the recording witnesses the files.
