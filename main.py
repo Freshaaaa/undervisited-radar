@@ -11,7 +11,7 @@ Method (fitted on the 12 public practice snapshots, 2325 eligible games,
 on its recent level, its growth slope (and slope squared, so a launch spike
 that fades scores worse than steady growth), early/late growth, spike ratio,
 favorites share, session length, age, visits, and a level*growth interaction.
-The platform-wide drift (aggregate daily visits, last 7 days vs first 7)
+The platform-wide drift (aggregate daily visits, second half vs first half)
 gates the whole answer: in a week where nothing breaks out the drift is
 near zero or negative, so an empty list is written (any pick scores 0 there).
 Otherwise the top 10 games with probability >= 0.20 are picked, at least 4.
